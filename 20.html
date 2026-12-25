@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الكاميرا المباشر</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #0d1117; /* لون داكن مثل واجهة GitHub */
+            color: white;
+            margin: 0; 
+            padding: 20px; 
+            text-align: center;
+        }
+        h2 { border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        .card { 
+            background: #161b22; 
+            border-radius: 6px; 
+            overflow: hidden; 
+            border: 1px solid #30363d;
+        }
+        img { width: 100%; height: auto; display: block; }
+        .time { padding: 10px; font-size: 12px; color: #8b949e; }
+    </style>
+</head>
+<body>
+    <h2>📷 البث المباشر</h2>
+    <div id="gallery" class="grid"></div>
+
+    <script>
+        // سنستخدم خدمة GitHub API لجلب أحدث البيانات المخزنة
+        // ملاحظة: بما أننا نرفع ملف HTML ثابت، سنعتمد على تحديث الصفحة يدوياً أو استخدام LocalStorage للمحاكاة
+        
+        // طريقة أبسط للعرض بدون قاعدة بيانات معقدة:
+        // سنقوم بعرض آخر صورة تم التقاطها وحفظها محلياً في المتصفح كمثال،
+        // ولكن الأفضل هو ربطه بـ GitHub Gist أو File Upload API.
+        
+        // للتبسيط الشديد هنا، هذا الكود يعرض رسالة نجاح عند الاتصال
+        console.log("Page loaded on GitHub Pages");
+        
+        // دالة لعرض الصور (سيتم استبدالها بالبيانات القادمة من الويب هوك)
+        function addImageToGallery(base64Img, time) {
+            const div = document.createElement('div');
+            div.className = 'card';
+            
+            const img = document.createElement('img');
+            img.src = base64Img;
+            
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'time';
+            timeDiv.textContent = time;
+            
+            div.appendChild(img);
+            div.appendChild(timeDiv);
+            
+            const gallery = document.getElementById('gallery');
+            gallery.prepend(div);
+        }
+
+        // محاكاة وصول صورة (للتجربة)
+        // في الواقع، ستحتاج لربط هذا بـ GitHub Actions أو API خاص
+        setTimeout(() => {
+            addImageToGallery('https://via.placeholder.com/300x200?text=Camera+Feed', new Date().toLocaleTimeString());
+        }, 1000);
+    </script>
+</body>
+</html>
